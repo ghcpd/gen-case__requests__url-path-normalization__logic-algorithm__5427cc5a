@@ -1096,9 +1096,9 @@ def normalize_url_path(url_path):
             continue
         elif segment == ".." and len(resolved) > 1:
             resolved.pop()
-        elif not segment and len(resolved) > 1 and i < len(segments) - 1:
-            # Skip redundant empty segments from consecutive slashes,
-            # but preserve the trailing empty segment (trailing slash).
+        elif not segment and resolved and i < len(segments) - 1:
+            # Skip redundant empty segments from consecutive slashes, including
+            # repeated leading separators, but preserve a trailing slash.
             continue
         else:
             resolved.append(segment)
